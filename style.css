@@ -2,110 +2,134 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    background: #0f172a;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 16px;
+    color: #e2e8f0;
 }
 
 .container {
     width: 100%;
-    max-width: 400px;
-    background-color: rgba(255, 255, 255, 0.95);
+    max-width: 360px;
+    background-color: #1e293b;
     border-radius: 24px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     overflow: hidden;
-    padding: 40px 30px;
+    padding: 36px 24px;
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .logo {
-    margin-bottom: 30px;
-    color: #6a11cb;
-    font-size: 48px;
-}
-
-h1 {
-    color: #333;
-    margin-bottom: 10px;
-    font-size: 28px;
-    font-weight: 600;
+    margin-bottom: 28px;
+    color: #60a5fa;
+    font-size: 44px;
+    text-shadow: 0 2px 10px rgba(96, 165, 250, 0.2);
 }
 
 .description {
-    color: #666;
-    margin-bottom: 35px;
-    font-size: 16px;
+    color: #94a3b8;
+    margin-bottom: 32px;
+    font-size: 15px;
     line-height: 1.5;
+    font-weight: 400;
 }
 
 .input-group {
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     position: relative;
 }
 
 .input-group i {
     position: absolute;
-    left: 20px;
+    left: 18px;
     top: 50%;
     transform: translateY(-50%);
-    color: #6a11cb;
-    font-size: 20px;
+    color: #94a3b8;
+    font-size: 18px;
+    z-index: 1;
 }
 
 input {
     width: 100%;
-    padding: 18px 20px 18px 55px;
-    border: 2px solid #e1e1e1;
-    border-radius: 15px;
-    font-size: 18px;
+    padding: 17px 18px 17px 50px;
+    border: 1.5px solid #334155;
+    border-radius: 14px;
+    font-size: 16px;
+    color: #f1f5f9;
     transition: all 0.3s ease;
-    background-color: #f9f9f9;
+    background-color: #0f172a;
+    caret-color: #60a5fa;
 }
 
 input:focus {
     outline: none;
-    border-color: #6a11cb;
-    background-color: #fff;
-    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.1);
+    border-color: #60a5fa;
+    background-color: rgba(15, 23, 42, 0.8);
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.3),
+        0 0 0 3px rgba(96, 165, 250, 0.15);
 }
 
 button {
     width: 100%;
-    padding: 18px;
-    background: linear-gradient(to right, #6a11cb, #2575fc);
-    color: white;
+    padding: 17px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
     border: none;
-    border-radius: 15px;
-    font-size: 20px;
+    border-radius: 14px;
+    font-size: 18px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
-    margin-top: 10px;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+button:hover::after {
+    opacity: 1;
 }
 
 button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
 }
 
 button:active {
     transform: translateY(0);
-    box-shadow: 0 3px 10px rgba(106, 17, 203, 0.4);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
 .error-message {
-    color: #ff4757;
-    margin-top: 15px;
-    font-size: 16px;
-    min-height: 24px;
+    color: #f87171;
+    margin-top: 14px;
+    font-size: 15px;
+    min-height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -119,63 +143,16 @@ button:active {
 
 .error-message i {
     margin-right: 8px;
-}
-
-.success-message {
-    color: #2ed573;
-    margin-top: 15px;
-    font-size: 16px;
-    min-height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hint {
-    color: #666;
     font-size: 14px;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
 }
 
-.hint i {
-    color: #6a11cb;
-    margin-right: 5px;
-}
-
-@media (max-width: 480px) {
-    .container {
-        padding: 30px 20px;
-        border-radius: 20px;
-    }
-
-    h1 {
-        font-size: 24px;
-    }
-
-    .description {
-        font-size: 15px;
-    }
-
-    input,
-    button {
-        padding: 16px;
-    }
-
-    input {
-        padding-left: 50px;
-    }
-}
-
-/* 新页面样式 */
+/* 新页面样式 - 暗色适配 */
 .new-page {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #2ed573 0%, #1e90ff 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -185,6 +162,8 @@ button:active {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.5s ease, visibility 0.5s ease;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
 }
 
 .new-page.show {
@@ -192,57 +171,95 @@ button:active {
     visibility: visible;
 }
 
-.new-page h2 {
-    color: white;
-    font-size: 36px;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.new-page p {
-    color: white;
-    font-size: 18px;
-    text-align: center;
-    max-width: 500px;
-    margin-bottom: 40px;
-    line-height: 1.6;
-}
-
 .close-btn {
-    background: white;
-    color: #2ed573;
-    border: none;
-    border-radius: 15px;
-    padding: 15px 40px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
     transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    font-size: 44px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    padding: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .close-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transform: rotate(90deg);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
 }
 
-.success-icon {
-    font-size: 80px;
-    color: white;
-    margin-bottom: 30px;
-    animation: pulse 2s infinite;
+.close-btn img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
 }
 
 @keyframes pulse {
     0% {
         transform: scale(1);
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
     }
 
     50% {
-        transform: scale(1.1);
+        transform: scale(1.08);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
     }
 
     100% {
         transform: scale(1);
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
     }
+}
+
+/* 文字容器样式 */
+.text-container {
+    color: #cbd5e1;
+    font-size: 20px;
+    text-align: center;
+    max-width: 320px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.line {
+    min-height: 1.2em;
+    /* 确保空行也有高度 */
+}
+
+/* 单个字符的样式和过渡效果 */
+.char {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    display: inline-block;
+}
+
+/* 渐显后的状态 */
+.char.show {
+    opacity: 1;
+}
+
+/* 防止点击高亮 */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 输入框占位符颜色 */
+::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+:-ms-input-placeholder {
+    color: #64748b;
+}
+
+::-ms-input-placeholder {
+    color: #64748b;
 }

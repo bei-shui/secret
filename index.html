@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <div class="container">
+    <div class="container" id="containerS">
         <div class="logo">
             <i class="fas fa-user-check"></i>
         </div>
@@ -30,15 +30,22 @@
 
     </div>
 
-    <!-- 新页面（验证成功时显示） -->
-    <div class="new-page" id="new-page">
-        <div class="success-icon">
-            <i class="fas fa-check-circle"></i>
-        </div>
-        <h2>验证成功！</h2>
-        <p>嘿，小陈，你好呀 ！</p>
+    <!-- 页面0（验证成功时显示） -->
+    <div class="new-page" id="new-page0">
         <audio id="audioPlayer" loop src="堕.mp3"></audio>
-        <button class="close-btn" id="close-btn">返回验证页面</button>
+        <div class="text-container" id="typing-text0"></div>
+        <button class="close-btn" id="close-btn0">
+            <img src="纸条.svg">
+        </button>
+    </div>
+
+    <!-- 页面1 -->
+    <div class="new-page" id="new-page1">
+        <div class="text-container" id="typing-text1"></div>
+        <button class="close-btn" id="close-btn1">
+            <img src="奶茶.svg">
+        </button>
+
     </div>
 
     <script src="script.js"></script>
