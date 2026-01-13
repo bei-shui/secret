@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>秘密</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-user-check"></i>
+        </div>
+
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" placeholder="请输入用户名" autocomplete="off">
+        </div>
+
+        <button id="submit-btn">
+            <i class="fas fa-check-circle"></i> 确定
+        </button>
+
+        <div class="error-message" id="error-message">
+            <i class="fas fa-exclamation-circle"></i> 此应用仅供小陈查看哦！
+        </div>
+
+    </div>
+
+    <!-- 新页面（验证成功时显示） -->
+    <div class="new-page" id="new-page">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>验证成功！</h2>
+        <p>嘿，小陈，你好呀 ！</p>
+        <audio id="audioPlayer" loop src="堕.mp3"></audio>
+        <button class="close-btn" id="close-btn">返回验证页面</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
