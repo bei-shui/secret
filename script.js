@@ -2,7 +2,9 @@ const config = {
     interval: 150,
     containerID: "typing-text",
     content0: '嘿，小陈，你好啊！\n我是北水。\n我有一个故事，想慢慢讲给你听……\n从哪开始讲好呢？',
-    content1: '哦，你捡到了我的小纸条。\n那是故事的开头。\n第一次看见你的资料，我就觉得这背后是一个阳光有趣的人。\n我鼓起大大的勇气，送了一张小小的纸条：\n“我也姓陈哈哈哈，怎么不算小陈呢？”'
+    content1: '哦，你捡到了我的小纸条。\n那是故事的开头。\n第一次看见你的资料，我就觉得这背后是一个阳光有趣的人。\n我鼓起大大的勇气，送了一张小小的纸条：\n“我也姓陈哈哈哈，怎么不算小陈呢？”',
+    content2: '对，我们第一次见面是在奶茶店。\n2025年12月21日，双方在铁像寺水街正式会晤，就耍朋友问题展开深入友好交流(笑）。\n小陈真的瓜可爱，川味普通话瓜好听。\n明明是第一次见面，为什么这么像久别重逢呢？\n晚饭发生了尴尬的一幕，你贴心地帮我打圆场：“是这个风讨厌。”\n你知道吗，如果是这股风把你送到我身边的，那它其实不一点都讨厌。',
+    content3: '2025年12月28日，我们第一次一起打乒乓球。\n小陈运动天赋max，别看小小的一个，不好欺负呢。\n乒乒乓乓好快乐，谢谢你。\n讨论晚饭的时候，我两一起说出了烤匠，怎么能默契成这样。\n你知道吗，被你带着去吃东西，是一件很幸福的事。\n晚上开车回到家，收到了你的消息：\n“还是远哇，下次我们往中间跑”\n贴心第一名！'
 }
 
 function typeText(content, interval, containerId) {
@@ -51,8 +53,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const indexPage = document.getElementById('containerS');
     const newPage0 = document.getElementById('new-page0');
     const newPage1 = document.getElementById('new-page1');
+    const newPage2 = document.getElementById('new-page2');
+    const newPage3 = document.getElementById('new-page3');
     const closeBtn0 = document.getElementById('close-btn0');
     const closeBtn1 = document.getElementById('close-btn1');
+    const closeBtn2 = document.getElementById('close-btn2');
+    const closeBtn3 = document.getElementById('close-btn3');
 
 
     // 提交按钮点击事件
@@ -116,8 +122,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     closeBtn1.addEventListener('click', function () {
         newPage1.classList.remove('show');
-        usernameInput.value = '';
-        usernameInput.focus();
+        newPage2.classList.add('show');
+        typeText(config.content2, config.interval, 'typing-text2');
+    });
+
+    closeBtn2.addEventListener('click', function () {
+        newPage2.classList.remove('show');
+        newPage3.classList.add('show');
+        typeText(config.content3, config.interval, 'typing-text3');
     });
 
     // 初始聚焦到输入框
