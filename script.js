@@ -2,16 +2,16 @@ const config = {
     interval: 150,
     containerID: "typing-text",
     content0: '嘿，小陈，你好啊！\n我是北水。\n我有一个故事，想慢慢讲给你听……\n从哪开始讲好呢？',
-    content1: '哦，你捡到了我的小纸条。\n那是故事的开头。\n第一次看见你的资料，我就觉得这背后是一个阳光有趣的人。\n我鼓起大大的勇气，送了一张小小的纸条：\n“我也姓陈哈哈哈，怎么不算小陈呢？”',
-    content2: '对，我们第一次见面是在奶茶店。\n2025年12月21日，双方在铁像寺水街正式会晤，展开深入友好交流(笑）。\n小陈真的瓜可爱，川味普通话瓜好听。\n明明是第一次见面，为什么这么像久别重逢呢？\n晚饭发生了尴尬的一幕，你贴心地帮我打圆场：“是这个风讨厌。”\n你知道吗，如果是这股风把你送到我身边的，那它其实不一点都讨厌。',
+    content1: '哦，你捡到了我的小纸条。\n那是故事的开头。\n第一次看见你的资料，我就觉得这背后一定是一个阳光有趣的人。\n我鼓起大大的勇气，送了一张小小的纸条：\n“我也姓陈哈哈哈，怎么不算小陈呢？”',
+    content2: '对，我们第一次见面是在奶茶店。\n2025年12月21日，双方在铁像寺水街正式会晤，展开深入友好交流(笑）。\n小陈真的瓜可爱，川味普通话瓜好听。\n明明是第一次见面，为什么这么像久别重逢呢？\n晚饭发生了尴尬的一幕，你贴心地帮我打圆场：“是这个风讨厌。”\n你知道吗，如果是这股风把你送到我身边的，那它其实一点都不讨厌。',
     content3: '2025年12月28日，我们第一次一起打乒乓球。\n小陈运动天赋max，别看小小的一个，不好欺负呢。\n乒乒乓乓好快乐，谢谢你。\n讨论晚饭的时候，我两一起说出了烤匠，怎么能默契成这样。\n你知道吗，被你带着去吃东西，是一件很幸福的事。\n晚上开车回到家，收到了你的消息：\n“还是远哇，下次我们往中间跑”\n贴心第一名！',
-    content4: '一起去看电影啦！\n2026年1月3日晚场，《疯狂动物城2》，朱迪尼克真好磕。\n跨年的快乐，是拼乐高，每个小朋友新年都能收到心爱的玩具吗？\n愿我们新年都能发大财！\n“我能抱抱你吗？”\n抱着你的那一刻，我真的想再也不放开……',
+    content4: '一起去看电影啦！\n2026年1月3日晚场，《疯狂动物城2》，朱迪尼克真好磕。\n跨年的快乐，是拼乐高给的！每个小朋友新年都能收到心爱的玩具吗？\n愿我们新年都能发大财！\n“我能抱抱你吗？”\n抱着你的那一刻，我真的想再也不放开……',
     content5: '是的，羽毛球会让人心跳加速，特别是被技术高超的小陈溜来溜去的时候。\n知道更令人心跳加速的是什么吗？是偷偷地牵起你的手（嘿嘿）。\n怯懦的我怎么敢的呢，也许是诸葛丞相保佑，给了我勇气吧。\n你一定要小心哦，我牵住了手，一辈子都不会再松开了哟。',
-    content6: '游乐场好玩吗？虽然现在的我还不知道，但我猜我们一定玩的很开心吧。\n那故事就先讲到这吧。\n别误会，这个故事很长很长，这是开头而非结尾。\n剩下的话，我想当面跟你说。',
-    content7: '军师和我讨论过，这个时候：\n是在一个美好而安静的地方；\n要有音乐；\n要有花；\n要有星星；\n还有，\n两颗慢慢靠近的心……\n小陈，我喜欢你。\n真的，\n真的，\n瓜喜欢你！'
+    content6: '游乐场好玩吗？虽然现在的我还不知道，但我猜我们一定玩的很开心吧。\n那故事就先讲到这喽。\n别误会，这个故事很长很长，这是开头而非结尾。\n剩下的话，我想当面跟你说。',
+    content7: '军师和我讨论过，这个时候：\n是在一个美好而安静的地方；\n要有音乐；\n要有花；\n要有星星；\n还有，\n两颗慢慢靠近的心……\n小陈，我喜欢你。\n真的，\n真的，\n'
 }
 
-function typeText(content, interval, containerId) {
+function typeText(content, interval, containerId, button = null) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
@@ -47,6 +47,13 @@ function typeText(content, interval, containerId) {
             totalDelay += interval;
         }
     }
+
+    if (button) {
+        setTimeout(() => {
+            button.classList.add("show");
+        }, totalDelay);
+    }
+    return totalDelay;
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -79,15 +86,15 @@ document.addEventListener('DOMContentLoaded', function () {
         if (username === '小陈' || username === '陈凤') {
             // 验证成功
             audio.play();
-            // 显示新页面
-            indexPage.innerHTML = '';
-            indexPage.style.display = 'none';
 
             // 添加短暂延迟，让用户看到按钮点击效果
             setTimeout(() => {
+                // 显示新页面
+                indexPage.innerHTML = '';
+                indexPage.style.display = 'none';
                 newPage0.classList.add('show');
             }, 300);
-            typeText(config.content0, config.interval, 'typing-text0');
+            typeText(config.content0, config.interval, 'typing-text0', closeBtn0);
         } else {
             // 验证失败，显示错误提示
             errorMessage.classList.add('show');
@@ -125,45 +132,64 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 关闭新页面按钮
     closeBtn0.addEventListener('click', function () {
-        newPage0.classList.remove('show');
-        newPage1.classList.add('show');
-        typeText(config.content1, config.interval, 'typing-text1');
+        setTimeout(() => {
+            newPage0.classList.remove('show');
+            newPage1.classList.add('show');
+        }, 500);
+        typeText(config.content1, config.interval, 'typing-text1', closeBtn1);
     });
 
     closeBtn1.addEventListener('click', function () {
-        newPage1.classList.remove('show');
-        newPage2.classList.add('show');
-        typeText(config.content2, config.interval, 'typing-text2');
+        setTimeout(() => {
+            newPage1.classList.remove('show');
+            newPage2.classList.add('show');
+        }, 500);
+        typeText(config.content2, config.interval, 'typing-text2', closeBtn2);
     });
 
     closeBtn2.addEventListener('click', function () {
-        newPage2.classList.remove('show');
-        newPage3.classList.add('show');
-        typeText(config.content3, config.interval, 'typing-text3');
+        setTimeout(() => {
+            newPage2.classList.remove('show');
+            newPage3.classList.add('show');
+        }, 500);
+        typeText(config.content3, config.interval, 'typing-text3', closeBtn3);
     });
 
     closeBtn3.addEventListener('click', function () {
-        newPage3.classList.remove('show');
-        newPage4.classList.add('show');
-        typeText(config.content4, config.interval, 'typing-text4');
+        setTimeout(() => {
+            newPage3.classList.remove('show');
+            newPage4.classList.add('show');
+        }, 500);
+        typeText(config.content4, config.interval, 'typing-text4', closeBtn4);
     });
 
     closeBtn4.addEventListener('click', function () {
-        newPage4.classList.remove('show');
-        newPage5.classList.add('show');
-        typeText(config.content5, config.interval, 'typing-text5');
+        setTimeout(() => {
+            newPage4.classList.remove('show');
+            newPage5.classList.add('show');
+        }, 500);
+        typeText(config.content5, config.interval, 'typing-text5', closeBtn5);
     });
 
     closeBtn5.addEventListener('click', function () {
-        newPage5.classList.remove('show');
-        newPage6.classList.add('show');
-        typeText(config.content6, config.interval, 'typing-text6');
+        setTimeout(() => {
+            newPage5.classList.remove('show');
+            newPage6.classList.add('show');
+        }, 500);
+        typeText(config.content6, config.interval, 'typing-text6', closeBtn6);
     });
 
     closeBtn6.addEventListener('click', function () {
-        newPage6.classList.remove('show');
-        newPage7.classList.add('show');
-        typeText(config.content7, config.interval, 'typing-text7');
+        const text_test = document.getElementById('text-test');
+
+        setTimeout(() => {
+            newPage6.classList.remove('show');
+            newPage7.classList.add('show');
+        }, 500);
+        delayTime = typeText(config.content7, config.interval, 'typing-text7');
+        setTimeout(() => {
+            text_test.classList.add('show');
+        }, delayTime + 200);
     });
 
     // 初始聚焦到输入框

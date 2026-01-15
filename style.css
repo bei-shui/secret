@@ -174,7 +174,9 @@ button:active {
 .close-btn {
     background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: #ffffff;
-    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.3s ease;
     font-size: 44px;
     width: 100px;
     height: 100px;
@@ -188,14 +190,28 @@ button:active {
     justify-content: center;
 }
 
+.close-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
 .close-btn:hover {
-    transform: rotate(90deg);
+    transform: rotate(40deg);
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
 }
 
 .close-btn img {
-    width: 80%;
-    height: 80%;
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    margin-bottom: 0px;
+}
+
+img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
     object-fit: contain;
     filter: brightness(0) invert(1);
 }
@@ -262,4 +278,18 @@ button:active {
 
 ::-ms-input-placeholder {
     color: #64748b;
+}
+
+.text-slow {
+    color: brown;
+    visibility: hidden;
+    opacity: 0;
+    font-size: 30px;
+    transition: opacity 2s ease;
+}
+
+.text-slow.show
+{
+    opacity: 1;
+    visibility: visible;
 }
