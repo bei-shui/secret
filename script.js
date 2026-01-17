@@ -7,7 +7,7 @@ const config = {
     content3: '2025年12月28日，我们第一次一起打乒乓球。\n小陈运动天赋max，别看小小的一个，不好欺负呢。\n乒乒乓乓好快乐，谢谢你。\n讨论晚饭的时候，我两一起说出了烤匠，怎么能默契成这样。\n你知道吗，被你带着去吃东西，是一件很幸福的事。\n晚上开车回到家，收到了你的消息：\n“还是远哇，下次我们往中间跑”\n贴心第一名！',
     content4: '一起去看电影啦！\n2026年1月3日晚场，《疯狂动物城2》，朱迪尼克真好磕。\n跨年的快乐，是拼乐高给的！每个小朋友新年都能收到心爱的玩具吗？\n愿我们新年都能发大财！\n“我能抱抱你吗？”\n抱着你的那一刻，我真的想再也不放开……',
     content5: '是的，羽毛球会让人心跳加速，特别是被技术高超的小陈溜来溜去的时候。\n知道更令人心跳加速的是什么吗？是偷偷地牵起你的手（嘿嘿）。\n怯懦的我怎么敢的呢，也许是诸葛丞相保佑，给了我勇气吧。\n你一定要小心哦，我牵住了手，一辈子都不会再松开了哟。',
-    content6: '游乐场好玩吗？虽然现在的我还不知道，但我猜我们一定玩的很开心吧。\n那故事就先讲到这喽。\n别误会，这个故事很长很长，这是开头而非结尾。\n剩下的话，我想当面跟你说。',
+    content6: '游乐场好玩吗？虽然现在的我还不知道，但我猜我们一定玩的很开心吧。\n那故事就先讲到这喽。\n别误会，这不是结尾，这个故事很长很长，才刚刚开头。\n剩下的话，我想当面跟你说。',
     content7: '军师和我讨论过，这个时候：\n是在一个美好而安静的地方；\n要有音乐；\n要有花；\n要有星星；\n还有，\n两颗慢慢靠近的心……\n小陈，我喜欢你。\n真的，\n真的，\n'
 }
 
@@ -70,13 +70,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const newPage5 = document.getElementById('new-page5');
     const newPage6 = document.getElementById('new-page6');
     const newPage7 = document.getElementById('new-page7');
-    const closeBtn0 = document.getElementById('close-btn0');
-    const closeBtn1 = document.getElementById('close-btn1');
-    const closeBtn2 = document.getElementById('close-btn2');
-    const closeBtn3 = document.getElementById('close-btn3');
-    const closeBtn4 = document.getElementById('close-btn4');
-    const closeBtn5 = document.getElementById('close-btn5');
-    const closeBtn6 = document.getElementById('close-btn6');
+    const closeBtn0 = document.getElementById('next-btn0');
+    const closeBtn1 = document.getElementById('next-btn1');
+    const closeBtn2 = document.getElementById('next-btn2');
+    const closeBtn3 = document.getElementById('next-btn3');
+    const closeBtn4 = document.getElementById('next-btn4');
+    const closeBtn5 = document.getElementById('next-btn5');
+    const closeBtn6 = document.getElementById('next-btn6');
 
     // 提交按钮点击事件
     submitBtn.addEventListener('click', function () {
@@ -112,14 +112,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 输入框获取焦点时的事件
     usernameInput.addEventListener('focus', function () {
-        this.style.borderColor = '#6a11cb';
+        this.style.borderColor = '#8bacdf';
         errorMessage.classList.remove('show');
     });
 
     // 输入框失去焦点时的事件
     usernameInput.addEventListener('blur', function () {
         if (!errorMessage.classList.contains('show')) {
-            this.style.borderColor = '#e1e1e1';
+            this.style.borderColor = '#2d3748';
         }
     });
 
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
             newPage6.classList.remove('show');
             newPage7.classList.add('show');
         }, 500);
-        delayTime = typeText(config.content7, config.interval, 'typing-text7');
+        delayTime = typeText(config.content7, 300, 'typing-text7');
         setTimeout(() => {
             text_test.classList.add('show');
         }, delayTime + 200);
