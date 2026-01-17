@@ -33,10 +33,8 @@ body {
 
 .logo {
     margin-bottom: 28px;
-    /* 调整为更柔和的蓝灰色 */
     color: #8bacdf;
     font-size: 44px;
-    /* 柔化发光效果 */
     text-shadow: 0 2px 10px rgba(139, 172, 223, 0.15);
 }
 
@@ -66,32 +64,24 @@ body {
 input {
     width: 100%;
     padding: 17px 18px 17px 50px;
-    /* 调整为更深的灰色边框 */
     border: 1.5px solid #2d3748;
     border-radius: 14px;
     font-size: 16px;
     color: #f1f5f9;
     transition: all 0.3s ease;
-    /* 微调背景色，更协调 */
     background-color: rgba(15, 23, 42, 0.5);
-    /* 柔和的蓝灰色光标 */
     caret-color: #8bacdf;
 }
 
-/* 输入框焦点状态 - 调整为冷灰色系 */
 input:focus {
     outline: none;
-    /* 使用冷灰色而不是紫色，更和谐 */
     border-color: #8bacdf;
-    /* 微妙的背景变化 */
     background-color: rgba(15, 23, 42, 0.7);
-    /* 柔和的冷灰色发光效果 */
     box-shadow:
         0 5px 15px rgba(0, 0, 0, 0.2),
         0 0 0 3px rgba(139, 172, 223, 0.15);
 }
 
-/* 输入图标在焦点状态时的颜色变化 */
 .input-group:focus-within i {
     color: #8bacdf;
     transition: color 0.3s ease;
@@ -100,7 +90,6 @@ input:focus {
 button {
     width: 100%;
     padding: 17px;
-    /* 调整为低饱和度的渐变 */
     background: linear-gradient(135deg, #5a86d8, #4a76c7);
     color: #ffffff;
     border: none;
@@ -133,13 +122,11 @@ button:hover::after {
 
 button:hover {
     transform: translateY(-2px);
-    /* 柔和的阴影 */
     box-shadow: 0 8px 20px rgba(74, 118, 199, 0.15);
 }
 
 button:active {
     transform: translateY(0);
-    /* 稍深的按钮点击态 */
     background: linear-gradient(135deg, #4a76c7, #3d65b5);
 }
 
@@ -164,7 +151,7 @@ button:active {
     font-size: 14px;
 }
 
-/* 新页面样式 - 暗色适配 */
+/* 新页面样式 - 所有页面都有深色背景 */
 .new-page {
     position: fixed;
     top: 0;
@@ -189,8 +176,77 @@ button:active {
     visibility: visible;
 }
 
-.next-btn {
-    /* 使用相同的低饱和度颜色 */
+/* 页面7需要透明背景以显示烟花 */
+#new-page7 {
+    background: transparent !important;
+}
+
+/* ========== 所有页面统一的内容层样式 ========== */
+
+/* 内容层样式 - 用于所有页面 */
+.content-layer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+}
+
+/* 页面0的特殊处理 - 默认图标 */
+.icon-default {
+    font-size: 80px;
+    color: #8bacdf;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 10px rgba(139, 172, 223, 0.5));
+}
+
+/* 所有页面的图标样式 */
+.content-layer img {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)) 
+            brightness(0) invert(1);
+    margin-bottom: 30px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* 所有页面的文字框样式 */
+.text-container {
+    color: #cbd5e1;
+    font-size: 19px;
+    text-align: center;
+    max-width: 320px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-weight: 400;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* 打字效果相关样式 */
+.line {
+    min-height: 1.2em;
+}
+
+.char {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    display: inline-block;
+}
+
+.char.show {
+    opacity: 1;
+}
+
+/* 所有页面的按钮样式 */
+.content-layer .next-btn {
     background: linear-gradient(135deg, #5a86d8, #4a76c7);
     color: #ffffff;
     opacity: 0;
@@ -207,78 +263,61 @@ button:active {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-top: 20px;
 }
 
-.next-btn.show {
+.content-layer .next-btn.show {
     opacity: 1;
     visibility: visible;
 }
 
-.next-btn:hover {
+.content-layer .next-btn:hover {
     transform: rotate(40deg);
     box-shadow: 0 8px 20px rgba(74, 118, 199, 0.2);
 }
 
-.next-btn img {
+.content-layer .next-btn img {
     width: 95%;
     height: 95%;
     object-fit: contain;
     filter: brightness(0) invert(1);
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
-img {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 20px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        box-shadow: 0 5px 15px rgba(74, 118, 199, 0.2);
-    }
-
-    50% {
-        transform: scale(1.08);
-        box-shadow: 0 10px 25px rgba(74, 118, 199, 0.25);
-    }
-
-    100% {
-        transform: scale(1);
-        box-shadow: 0 5px 15px rgba(74, 118, 199, 0.2);
-    }
-}
-
-/* 文字容器样式 */
-.text-container {
-    color: #cbd5e1;
-    font-size: 19px;
-    text-align: center;
-    max-width: 320px;
-    margin-bottom: 36px;
-    line-height: 1.6;
-    font-weight: 400;
-}
-
-.line {
-    min-height: 1.2em;
-    /* 确保空行也有高度 */
-}
-
-/* 单个字符的样式和过渡效果 */
-.char {
+/* 页面7的特殊文字样式 */
+.text-slow {
+    color: #ff6b8b;
+    visibility: hidden;
     opacity: 0;
-    transition: opacity 0.6s ease;
-    display: inline-block;
+    font-size: 36px;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: opacity 2s ease;
 }
 
-/* 渐显后的状态 */
-.char.show {
+.text-slow.show {
     opacity: 1;
+    visibility: visible;
 }
+
+/* ========== 烟花效果相关样式 ========== */
+
+/* 烟花画布样式 */
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5; /* 在星星上方，内容下方 */
+}
+
+/* ========== 其他通用样式 ========== */
 
 /* 防止点击高亮 */
 * {
@@ -299,16 +338,20 @@ img {
     color: #64748b;
 }
 
-.text-slow {
-    color: brown;
-    visibility: hidden;
-    opacity: 0;
-    font-size: 30px;
-    transition: opacity 2s ease;
-}
+/* 按钮脉冲动画 */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(74, 118, 199, 0.2);
+    }
 
-.text-slow.show
-{
-    opacity: 1;
-    visibility: visible;
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 10px 25px rgba(74, 118, 199, 0.25);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(74, 118, 199, 0.2);
+    }
 }

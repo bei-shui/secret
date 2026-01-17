@@ -7,6 +7,30 @@
     <title>秘密</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* 星星背景 - 添加到所有页面 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
 </head>
 
 <body>
@@ -27,79 +51,108 @@
         <div class="error-message" id="error-message">
             <i class="fas fa-exclamation-circle"></i> 此应用仅供小陈查看哦！
         </div>
-
     </div>
 
     <!-- 页面0（验证成功时显示） -->
     <div class="new-page" id="new-page0">
         <audio id="audioPlayer" loop src="堕.mp3"></audio>
-        <div class="text-container" id="typing-text0"></div>
-        <button class="next-btn" id="next-btn0">
-            <img src="纸条.svg">
-        </button>
+        <div class="stars" id="stars0"></div>
+        <div class="content-layer">
+            <div class="text-container" id="typing-text0"></div>
+            <button class="next-btn" id="next-btn0">
+                <img src="纸条.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面1 -->
     <div class="new-page" id="new-page1">
-        <img src="纸条.svg">
-        <div class="text-container" id="typing-text1"></div>
-        <button class="next-btn" id="next-btn1">
-            <img src="奶茶.svg">
-        </button>
+        <div class="stars" id="stars1"></div>
+        <div class="content-layer">
+            <img src="纸条.svg">
+            <div class="text-container" id="typing-text1"></div>
+            <button class="next-btn" id="next-btn1">
+                <img src="奶茶.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面2 -->
     <div class="new-page" id="new-page2">
-        <img src="奶茶.svg">
-        <div class="text-container" id="typing-text2"></div>
-        <button class="next-btn" id="next-btn2">
-            <img src="乒乓球.svg">
-        </button>
+        <div class="stars" id="stars2"></div>
+        <div class="content-layer">
+            <img src="奶茶.svg">
+            <div class="text-container" id="typing-text2"></div>
+            <button class="next-btn" id="next-btn2">
+                <img src="乒乓球.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面3 -->
     <div class="new-page" id="new-page3">
-        <img src="乒乓球.svg">
-        <div class="text-container" id="typing-text3"></div>
-        <button class="next-btn" id="next-btn3">
-            <img src="电影票.svg">
-        </button>
+        <div class="stars" id="stars3"></div>
+        <div class="content-layer">
+            <img src="乒乓球.svg">
+            <div class="text-container" id="typing-text3"></div>
+            <button class="next-btn" id="next-btn3">
+                <img src="电影票.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面4 -->
     <div class="new-page" id="new-page4">
-        <img src="电影票.svg">
-        <div class="text-container" id="typing-text4"></div>
-        <button class="next-btn" id="next-btn4">
-            <img src="羽毛球.svg">
-        </button>
+        <div class="stars" id="stars4"></div>
+        <div class="content-layer">
+            <img src="电影票.svg">
+            <div class="text-container" id="typing-text4"></div>
+            <button class="next-btn" id="next-btn4">
+                <img src="羽毛球.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面5 -->
     <div class="new-page" id="new-page5">
-        <img src="羽毛球.svg">
-        <div class="text-container" id="typing-text5"></div>
-        <button class="next-btn" id="next-btn5">
-            <img src="摩天轮.svg">
-        </button>
+        <div class="stars" id="stars5"></div>
+        <div class="content-layer">
+            <img src="羽毛球.svg">
+            <div class="text-container" id="typing-text5"></div>
+            <button class="next-btn" id="next-btn5">
+                <img src="摩天轮.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面6 -->
     <div class="new-page" id="new-page6">
-        <img src="摩天轮.svg">
-        <div class="text-container" id="typing-text6"></div>
-        <button class="next-btn" id="next-btn6">
-            <img src="爱心.svg">
-        </button>
+        <div class="stars" id="stars6"></div>
+        <div class="content-layer">
+            <img src="摩天轮.svg">
+            <div class="text-container" id="typing-text6"></div>
+            <button class="next-btn" id="next-btn6">
+                <img src="爱心.svg">
+            </button>
+        </div>
     </div>
 
     <!-- 页面7 -->
     <div class="new-page" id="new-page7">
-        <img src="爱心.svg">
-        <div class="text-container" id="typing-text7"></div>
-        <p id="text-test" class="text-slow">
-            瓜喜欢你！
-        </p>
+        <!-- 星星背景 -->
+        <div class="stars" id="stars7"></div>
+        
+        <!-- 烟花背景 -->
+        <canvas id="fireworks-canvas"></canvas>
+        
+        <!-- 内容层 -->
+        <div class="content-layer">
+            <img src="爱心.svg">
+            <div class="text-container" id="typing-text7"></div>
+            <p id="text-test" class="text-slow">
+                瓜喜欢你！
+            </p>
+        </div>
     </div>
 
     <script src="script.js"></script>
